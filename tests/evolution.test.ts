@@ -26,7 +26,8 @@ const retrieve = async (query: string, department: string) => ({
   evidence: [{ id: "doc-1", title: "fixture", department: "academic" as const, source: "fixture.md",
     text: "测试资料", score: 1, pageStart: null, pageEnd: null, headings: [] }],
 });
-const runner: RunModel = async (prompt, raw) => {
+const runner: RunModel = async (prompt, raw, options) => {
+  await options?.search?.();
   const input = raw as { question: string; intent?: { department: string }; answer?: { text: string } };
   if (prompt.startsWith("识别用户意图")) return JSON.stringify({ kind: "policy", department: "academic", reason: "fixture" });
   if (prompt.startsWith("结合上下文")) return JSON.stringify({ query: input.question });

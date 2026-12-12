@@ -1,3 +1,4 @@
+import { api, cancelTask, setupTasks, signIn } from "./workbench.js";
 import { appendFeedback } from "./feedback.js";
 import { appendHarnessDetails } from "./trace-view.js";
 import { readChatStream } from "./chat-stream.js";
@@ -15,6 +16,8 @@ const suggestions = [...welcome.querySelectorAll("button")];
 const storageKey = "pi-chat.conversation";
 
 let conversationId = sessionStorage.getItem(storageKey);
+let reviewPending = false;
+let currentRun;
 let busy = false;
 let ready = false;
 
@@ -24,8 +27,11 @@ function showNotice(text = "") {
 }
 
 function refreshControls() {
-  prompt.disabled = !ready;
-  send.disabled = busy || !ready || !prompt.value.trim();
+  prompt.disabled = !ready || reviewPending;
+  byId("stop").hidden = !busy || !currentRun;
+  send.hidden = busy && Boolean(currentRun);
+  byId("task-button").disabled = busy;
+  send.disabled = reviewPending || busy || !ready || !prompt.value.trim();
   newChat.disabled = busy || !ready;
   for (const button of suggestions) button.disabled = busy || !ready;
 }
@@ -54,6 +60,7 @@ function appendMessage(role, text, pending = false) {
 }
 
 function reset() {
+  reviewPending = false;
   conversationId = null;
   sessionStorage.removeItem(storageKey);
   messages.replaceChildren();
@@ -65,19 +72,33 @@ function reset() {
 
 async function getStatus() {
   try {
-    const response = await fetch("/api/status");
+    const response = await api("/api/status");
+    if (response.status === 401) return signIn(getStatus);
     if (!response.ok) throw new Error("后端连接失败。");
     const status = await response.json();
     byId("model").textContent = status.model;
     byId("connection").textContent = status.mode === "live" ? "Pi Runtime 在线"
       : "等待模型配置";
-    if (status.reason) {
-      showNotice(status.reason);
+    setupTasks(status.actor, async id => {
+      reset();
+      conversationId = id;
+      sessionStorage.setItem(storageKey, id);
+      ready = false;
+      refreshControls();
+      await getStatus();
+    });
+    if (status.actor.role === "reviewer") {
+      byId("connection").textContent = "审核工作台";
+      welcome.querySelector("h2").textContent = "请在审核队列中核对制度依据";
+      welcome.querySelector(".suggestions").hidden = true;
+      byId("chat-form").hidden = true;
+      newChat.hidden = true;
       return;
     }
+    if (status.reason) showNotice(status.reason);
 
     if (conversationId) {
-      const history = await fetch(`/api/conversation?id=${encodeURIComponent(conversationId)}`);
+      const history = await api(`/api/conversation?id=${encodeURIComponent(conversationId)}`);
       if (history.ok) {
         for (const item of (await history.json()).messages) {
           const { article } = appendMessage(item.role, item.text);
@@ -91,7 +112,7 @@ async function getStatus() {
         showNotice("历史消息暂时无法加载。");
       }
     }
-    ready = true;
+    ready = !status.reason;
   } catch {
     byId("connection").textContent = "后端连接失败";
     showNotice("无法连接后端。请确认服务已启动，然后刷新页面。");
@@ -121,7 +142,7 @@ function progressText(event) {
 form.addEventListener("submit", async event => {
   event.preventDefault();
   const message = prompt.value.trim();
-  if (!ready || busy || !message) return;
+  if (!ready || busy || reviewPending || !message) return;
 
   busy = true;
   prompt.value = "";
@@ -130,14 +151,21 @@ form.addEventListener("submit", async event => {
   const user = appendMessage("user", message);
   const assistant = appendMessage("assistant", "正在等待回复…", true);
   try {
-    const response = await fetch("/api/chat", {
+    const response = await api("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "text/event-stream" },
       body: JSON.stringify({ conversationId: conversationId ?? undefined, message }),
     });
     const isStream = response.headers.get("content-type")?.startsWith("text/event-stream");
     const data = isStream
-      ? await readChatStream(response, progress => { assistant.content.textContent = progressText(progress); })
+      ? await readChatStream(response, progress => {
+        if (progress.type === "task") {
+          currentRun = progress.runId;
+          refreshControls();
+          return;
+        }
+        assistant.content.textContent = progressText(progress);
+      })
       : await response.json();
     if (!response.ok) {
       if (response.status === 404) reset();
@@ -145,6 +173,12 @@ form.addEventListener("submit", async event => {
     }
     conversationId = data.conversationId;
     sessionStorage.setItem(storageKey, conversationId);
+    if (data.status === "pending_review") {
+      assistant.content.textContent = "已提交人工审核。请在「我的任务」查看进度，审核通过后可打开对话。";
+      assistant.article.classList.remove("pending");
+      reviewPending = true;
+      return;
+    }
     assistant.content.textContent = data.reply;
     assistant.article.classList.remove("pending");
     appendFeedback(assistant.article, data);
@@ -155,11 +189,18 @@ form.addEventListener("submit", async event => {
     if (!prompt.value) prompt.value = message;
     showNotice(error instanceof Error ? error.message : "发送失败，请重试。");
   } finally {
+    currentRun = undefined;
     busy = false;
     renderPanel();
     refreshControls();
   }
 });
+
+byId("stop").onclick = async () => {
+  if (!currentRun) return;
+  try { await cancelTask(currentRun); }
+  catch (error) { showNotice(error.message); }
+};
 
 prompt.addEventListener("input", refreshControls);
 prompt.addEventListener("keydown", event => {

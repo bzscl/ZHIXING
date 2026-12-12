@@ -45,12 +45,12 @@ test("web chat persists the reply, trace, feedback and follow-up", async t => {
     body: JSON.stringify(data), signal: AbortSignal.timeout(5000),
   });
 
-  for (const path of ["/", "/style.css", "/chat.js", "/chat-stream.js", "/feedback.js", "/trace-view.js"]) {
+  for (const path of ["/", "/style.css", "/workbench.js", "/chat.js", "/chat-stream.js", "/feedback.js", "/trace-view.js"]) {
     const asset = await fetch(origin + path);
     assert.equal(asset.status, 200, path);
     assert.ok((await asset.text()).length > 0);
   }
-  assert.deepEqual(await (await fetch(origin + "/api/status")).json(), status);
+  assert.deepEqual(await (await fetch(origin + "/api/status")).json(), { ...status, actor: { project: "local", subject: "local", role: "member" } });
   assert.equal((await post("/api/chat", { message: "  " })).status, 400);
   const first = await post("/api/chat", { message: "你好" });
   assert.equal(first.status, 200);
@@ -69,6 +69,7 @@ test("web chat persists the reply, trace, feedback and follow-up", async t => {
     if (event.type === "node" && event.name === "Verify") continueVerify.resolve();
   }).finally(() => continueVerify.resolve());
   assert.equal(streamed.reply, "你好！");
+  assert.deepEqual(progress.shift(), { type: "task", runId: streamed.runId, conversationId: answer.conversationId });
   assert.deepEqual(progress, ["Intent", "Rewrite", "Retrieval", "Answer", "Verify"]
     .map(name => ({ type: "node", name, attempt: 1 })));
   assert.deepEqual(seen[1], { question: "再问一句", history: [

@@ -5,7 +5,7 @@ import { projectPath } from "./project-paths.ts";
 // Online traces and offline evaluations must identify the same executable workflow.
 function fingerprintWorkflow() {
   const digest = createHash("sha256");
-  for (const directory of ["model", "retrieval", "skills", "workflow"]) {
+  for (const directory of ["execution", "model", "retrieval", "skills", "workflow"]) {
     const root = projectPath("src", directory);
     const files = readdirSync(root, { withFileTypes: true })
       .filter(entry => entry.isFile() && entry.name.endsWith(".ts"))

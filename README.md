@@ -1,13 +1,21 @@
 # Pi Chat
 
-高校制度问答项目。网页通过 TypeScript 服务端进入 Pi 问答编排，Python RAG 提供制度证据，SQLite 保存问答轨迹、反馈和 Skill 发布记录。需要 Node.js 24 或更新版本。
+基于 Pi Agent Core 的高校制度问答工作台。Cordis 装配模型、检索和任务服务，Python RAG 提供制度证据，SQLite 保存任务、审核、反馈和 Skill 发布记录。需要 Node.js 24 或更新版本。
+
+[架构、权限配置与任务接口](docs/architecture.md) · [Pi 执行入口](src/model/pi-runtime.ts) · [工作流](src/workflow/run-harness.ts)
+
+[![ZHIXING 高校制度问答工作台的 Pi Agent 核心层架构](docs/zhixing-architecture.png)](docs/zhixing-architecture.png)
+
+[4K 高清图](docs/zhixing-architecture.png) · [可编辑 SVG](docs/zhixing-architecture.svg)
+
+默认仅供本地单用户开发。设置 `PI_ACCESS_JSON` 后，成员按项目提交任务，审核人核对制度原文并决定是否交付。生产模式要求显式配置授权。
 
 ## 启动
 
 在本目录运行以下 PowerShell 命令。
 
 ```powershell
-npm install
+npm ci
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
@@ -24,6 +32,9 @@ npm start
 | 目录或文件 | 职责 |
 |---|---|
 | `public/` | 浏览器聊天界面、反馈交互和轨迹展示 |
+| `src/application.ts` | Cordis 插件注册、依赖注入与释放 |
+| `src/identity/`、`src/tasks/` | 访问令牌、项目身份、审核与可见性、已审核的检索提示 |
+| `src/execution/` | 并发限制、时限、取消与模型调用预算 |
 | `src/server.ts`、`src/http/` | 组装服务、监听端口、HTTP 路由和请求校验 |
 | `src/chat/` | 读取历史、选择本轮 Skill、执行问答并保存结果 |
 | `src/workflow/` | 主链路、失败重跑、节点实现和 Trace 类型 |
@@ -39,9 +50,12 @@ TypeScript 和浏览器 JavaScript 文件使用小写字母和连字符，Python
 
 ## 问答编排
 
-`Intent → Rewrite → Retrieval → Answer → Verify` 是固定主链路。复核通过后返回草稿与来源。复核未通过时进入 `Diagnose`。意图错误从 Intent 重跑，检索错误从 Rewrite 重跑，生成错误从 Answer 重跑并复用现有证据。初次执行之外最多重跑 3 次，知识缺口直接结束。每次重跑后都要重新通过 Verify 才能返回答案。每个模型节点使用独立的 Pi AgentSession。Harness 通过节点输出传递数据，Pi 通过扩展 Hook 设置提示词，并通过会话事件交回模型或工具结果。
+1. `Intent` 和 `Rewrite` 结合 Pi 会话上下文与当前 Skill 确认问题和检索范围。
+2. 制度问题由同一个 `Agent` 完成 `Retrieval → Answer`。Pi 校验并调用只读工具 `search_campus_policy`，将证据作为工具消息交回模型，再生成含证据 ID 的候选回答。普通聊天不注册工具。
+3. `Verify` 使用独立上下文复核。应用校验引用是否存在、数量是否足够。未通过时由 `Diagnose` 选择从意图、查询或回答开始返工，最多三次。知识缺口直接结束，生成错误复用本次证据。
+4. 多用户模式下，通过复核的制度回答进入审核队列。成员只能在批准后读取答案。对话进度通过 SSE 推送，网页可取消运行、查看任务和反馈。
 
-从网页发送一条消息后，`src/http/request-handler.ts` 把问题交给 `src/chat/chat-service.ts`。要看执行顺序，直接读 `src/workflow/run-harness.ts` 里的 `runHarness()`。六个节点的提示词、Skill 调用和引用校验在 `src/workflow/workflow-nodes.ts`。Retrieval 通过 Pi 原生工具 `search_campus_policy` 调用 Python。工具执行完即结束本次 Pi 会话，结构化证据交回 Harness。制度问答的每次检索多一次模型工具选择请求，普通聊天会跳过检索。网页通过 SSE 实时显示节点进度、Pi 工具状态和重跑次数。复核完成后，网页收到最终结果，并可展开「查看 Harness 执行轨迹」。直接调用 HTTP API 时，使用 `Accept: text/event-stream` 接收进度，普通请求接收 JSON 结果。
+运行 `npm.cmd run typecheck` 做严格类型检查，运行 `npm.cmd test` 做离线回归。测试使用模拟模型接口，无须真实密钥。
 
 ## RAG 知识库
 
@@ -77,7 +91,7 @@ npm.cmd start
 - `runs` 保存原问题、上下文、回复、模型、工作流版本、运行状态和父问答 ID。
 - `run_steps` 保存每次执行的节点输出和耗时，包含实际召回的证据、索引版本及失败归因。
 - `feedback_events` 保存六类事件及时间。复制事件记录操作来源。
-- `GET /api/runs/<runId>` 可以查看单次问答的轨迹和事件。展开网页执行轨迹后可用「查看本轮记录」打开。
+- `GET /api/runs/<runId>` 返回当前身份可见的单次问答记录。本地模式包含完整轨迹和事件。展开网页执行轨迹后可用「查看本轮记录」打开。
 
 对话和反馈会在聊天服务重启后保留。网页历史来自 SQLite；模型上下文由 Pi SessionManager 从 `.local/pi-sessions` 的会话文件恢复，已有对话会在首次继续提问时从 SQLite 补进会话。历史估算超过 6000 token 时，Pi 尝试将旧消息压缩成摘要，默认保留约 3000 token 的最近历史。可用 `PI_SESSION_DIR` 和 `PI_HISTORY_COMPACT_TOKENS` 调整。可以通过 `OBSERVE_DB_PATH` 指定其他 SQLite 文件。下一轮同一会话消息属于追问信号，是否存在质量问题需结合内容判断。
 
@@ -90,7 +104,7 @@ npm.cmd start
 - `answer.sections` 指导 Pi 按相关且有证据的栏目组织答案。
 - `verify.criteria` 给 Pi 复核标准，`verify.minimumCitations` 由代码硬校验不同且有效的引用数。
 
-每轮问答和其重跑使用同一份 Skill。展开 Harness 轨迹可以看到版本，查看单轮记录可以看到完整配置快照。功能上线前的历史记录仍可查看，Skill 快照显示为空。
+每轮问答和其重跑使用同一份 Skill。展开 Harness 轨迹可以看到版本，本地模式下单轮记录包含完整配置快照。功能上线前的历史记录仍可查看，Skill 快照显示为空。
 
 要用基线版，在 PowerShell 设置 `$env:PI_SKILL_VERSION = 'v1'` 后启动服务。代码里也可把 `{ skill: loadSkillWorkflow('v1') }` 传给 `runHarness()` 指定版本，供后续回放比较。
 

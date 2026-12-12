@@ -1,5 +1,3 @@
-import type { ToolProgress } from "../model/pi-runtime.ts";
-
 export const departments = ["academic", "finance", "student", "graduate"] as const;
 export type Department = typeof departments[number] | "all";
 
@@ -15,5 +13,5 @@ type Evidence = CatalogItem & {
 export type Retrieval = { indexed: boolean; indexRevision?: string; evidence: Evidence[]; catalog: CatalogItem[] };
 
 export type RetrievePolicies = (
-  query: string, department: Department, topK: number, onProgress?: (event: ToolProgress) => void,
+  query: string, department: Department, topK: number, signal?: AbortSignal,
 ) => Promise<Retrieval>;

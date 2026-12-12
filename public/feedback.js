@@ -1,5 +1,6 @@
+import { api } from "./workbench.js";
 async function submitFeedback(runId, feedback) {
-  const response = await fetch("/api/feedback", {
+  const response = await api("/api/feedback", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ runId, ...feedback }),

@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
+<title id="title">ZHIXING · Pi Agent 核心层架构</title>
+<desc id="description">高校制度问答系统。Cordis 装配模型、检索与任务服务。Pi 负责工具循环，应用负责权限、任务控制、验证和交付。</desc>
+<rect x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.8"/>
+<rect x="50" y="29" width="8" height="65" rx="3" fill="#E77934" stroke="none" stroke-width="1.8"/>
+<text x="78" y="62" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="40" font-weight="700" fill="#14263D">ZHIXING · Pi Agent 核心层架构</text>
+<text x="80" y="96" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="400" fill="#566980">高校制度问答工作台  /  Pi 驱动模型与工具循环，应用管理任务、证据和交付</text>
+<rect x="1232" y="49" width="24" height="18" rx="4" fill="#E77934" stroke="none" stroke-width="1.8"/>
+<text x="1267" y="67" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#243750">项目实现</text>
+<rect x="1404" y="49" width="24" height="18" rx="4" fill="#3285CE" stroke="none" stroke-width="1.8"/>
+<text x="1439" y="67" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#243750">Pi 原生能力</text>
+<rect x="1600" y="49" width="24" height="18" rx="4" fill="#8799AC" stroke="none" stroke-width="1.8"/>
+<text x="1635" y="67" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#243750">框架与外部服务</text>
+<rect x="50" y="121" width="550" height="110" rx="15" fill="#FFF5E9" stroke="#F1AB72" stroke-width="2"/>
+<circle cx="90" cy="159" r="17" fill="#BE480F"/>
+<text x="90" y="166" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="white">1</text>
+<text x="123" y="169" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="27" font-weight="700" fill="#BE480F">用户工作台</text>
+<text x="123" y="207" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="400" fill="#243750">对话  ·  我的任务  ·  审核队列</text>
+<g transform="translate(530 143) scale(1.4)" fill="none" stroke="#BE480F" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v14H9l-6 4z M7 8h10M7 12h6"/></g>
+<path d="M607 176 L664 176" fill="none" stroke="#E77934" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M678 176l-14 -8.68l0 17.36Z" fill="#E77934"/>
+<rect x="685" y="121" width="550" height="110" rx="15" fill="#FFF5E9" stroke="#F1AB72" stroke-width="2"/>
+<circle cx="725" cy="159" r="17" fill="#BE480F"/>
+<text x="725" y="166" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="white">2</text>
+<text x="758" y="169" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="27" font-weight="700" fill="#BE480F">身份与权限</text>
+<text x="758" y="207" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="400" fill="#243750">令牌认证  ·  项目隔离  ·  角色授权</text>
+<g transform="translate(1165 143) scale(1.4)" fill="none" stroke="#BE480F" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 6v6q0 6 9 10 9-4 9-10V6z M8 12l3 3 5-6"/></g>
+<path d="M1242 176 L1299 176" fill="none" stroke="#E77934" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1313 176l-14 -8.68l0 17.36Z" fill="#E77934"/>
+<rect x="1320" y="121" width="550" height="110" rx="15" fill="#FFF5E9" stroke="#F1AB72" stroke-width="2"/>
+<circle cx="1360" cy="159" r="17" fill="#BE480F"/>
+<text x="1360" y="166" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="white">3</text>
+<text x="1393" y="169" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="27" font-weight="700" fill="#BE480F">任务理解与编排</text>
+<text x="1393" y="207" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="400" fill="#243750">意图识别  ·  查询改写  ·  Skill 路由</text>
+<g transform="translate(1800 143) scale(1.4)" fill="none" stroke="#BE480F" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6v6H4z M14 15h6v6h-6z M10 6h7v6m-3-3 3 3 3-3M14 18H7v-6m-3 3 3-3 3 3"/></g>
+<path d="M1397 232 L1397 266" fill="none" stroke="#E77934" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1397 279l8.06 -13l-16.12 9.870653201127666e-16Z" fill="#E77934"/>
+<text x="1410" y="262" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#BE480F">任务与约束</text>
+<rect x="50" y="280" width="1417" height="567" rx="18" fill="#F3F6FA" stroke="#B9C8D7" stroke-width="2"/>
+<circle cx="89" cy="315" r="17" fill="#566980"/>
+<text x="89" y="322" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="white">4</text>
+<text x="120" y="325" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="27" font-weight="700" fill="#14263D">Cordis 插件化执行层</text>
+<text x="443" y="323" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="400" fill="#566980">装配模型、检索与任务服务</text>
+<g transform="translate(1396 298) scale(1.4)" fill="none" stroke="#566980" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"/></g>
+<rect x="74" y="351" width="344" height="472" rx="14" fill="#FFFDF9" stroke="#F1AB72" stroke-width="1.8"/>
+<text x="246" y="392" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="26" font-weight="700" fill="#BE480F">执行管理</text>
+<g transform="translate(100 363) scale(1.4)" fill="none" stroke="#BE480F" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16 M8 3v4 M16 10v4 M10 17v4"/></g>
+<rect x="90" y="414" width="312" height="117" rx="10" fill="#FFF5E9" stroke="#F5C8A0" stroke-width="1.35"/>
+<text x="246" y="446" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#BE480F">执行准备</text>
+<text x="246" y="479" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="400" fill="#243750">绑定用户与会话</text>
+<text x="246" y="508" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="400" fill="#243750">固定 Skill 版本与工具范围</text>
+<rect x="90" y="549" width="312" height="117" rx="10" fill="#FFF5E9" stroke="#F5C8A0" stroke-width="1.35"/>
+<text x="246" y="581" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#BE480F">上下文管理</text>
+<text x="246" y="614" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="400" fill="#243750">整合历史与检索证据</text>
+<text x="246" y="643" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="400" fill="#243750">保留任务进度和复核意见</text>
+<rect x="90" y="684" width="312" height="117" rx="10" fill="#FFF5E9" stroke="#F5C8A0" stroke-width="1.35"/>
+<text x="246" y="716" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#BE480F">运行控制</text>
+<text x="246" y="749" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="400" fill="#243750">并发限制 · 调用预算</text>
+<text x="246" y="778" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="400" fill="#243750">超时中断 · 主动取消</text>
+<rect x="517" y="351" width="430" height="472" rx="14" fill="#F5FAFF" stroke="#6EA9DA" stroke-width="2.4"/>
+<text x="732" y="391" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="29" font-weight="700" fill="#1161AC">Pi Agent 核心</text>
+<text x="732" y="422" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="400" fill="#1161AC">pi-agent-core  ·  原生执行循环</text>
+<rect x="540" y="447" width="306" height="50" rx="10" fill="#E8F4FF" stroke="#6EA9DA" stroke-width="1.6"/>
+<text x="693" y="480" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1161AC">组织本轮上下文</text>
+<path d="M693 499 L693 513" fill="none" stroke="#1161AC" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M693 522l5.579999999999999 -9l-11.16 6.833529139242231e-16Z" fill="#1161AC"/>
+<rect x="540" y="523" width="306" height="50" rx="10" fill="#E8F4FF" stroke="#6EA9DA" stroke-width="1.6"/>
+<text x="693" y="556" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1161AC">请求模型推理</text>
+<path d="M693 575 L693 589" fill="none" stroke="#1161AC" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M693 598l5.579999999999999 -9l-11.16 6.833529139242231e-16Z" fill="#1161AC"/>
+<rect x="540" y="599" width="306" height="50" rx="10" fill="#E8F4FF" stroke="#6EA9DA" stroke-width="1.6"/>
+<text x="693" y="632" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1161AC">解析回复与工具调用</text>
+<path d="M693 651 L693 665" fill="none" stroke="#1161AC" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M693 674l5.579999999999999 -9l-11.16 6.833529139242231e-16Z" fill="#1161AC"/>
+<rect x="540" y="675" width="306" height="50" rx="10" fill="#E8F4FF" stroke="#6EA9DA" stroke-width="1.6"/>
+<text x="693" y="708" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1161AC">调用已注册工具</text>
+<path d="M693 727 L693 741" fill="none" stroke="#1161AC" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M693 750l5.579999999999999 -9l-11.16 6.833529139242231e-16Z" fill="#1161AC"/>
+<rect x="540" y="751" width="306" height="50" rx="10" fill="#E8F4FF" stroke="#6EA9DA" stroke-width="1.6"/>
+<text x="693" y="784" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1161AC">回填工具结果</text>
+<path d="M846 776 H909 V548" fill="none" stroke="#1161AC" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M909 548 L857 548" fill="none" stroke="#1161AC" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M847 548l10 6.199999999999999l-1.518562030942718e-15 -12.4Z" fill="#1161AC"/>
+<rect x="882" y="618" width="52" height="79" rx="0" fill="#F5FAFF" stroke="none" stroke-width="1.8"/>
+<text x="908" y="647" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#1161AC">继续</text>
+<text x="908" y="675" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#1161AC">推理</text>
+<text x="468" y="475" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#BE480F">上下文</text>
+<path d="M420 492 L504 492" fill="none" stroke="#E77934" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M515 492l-11 -6.82l0 13.64Z" fill="#E77934"/>
+<text x="468" y="684" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#1161AC">进度</text>
+<path d="M515 701 L431 701" fill="none" stroke="#1161AC" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M420 701l11 6.8199999999999985l-1.67041823403699e-15 -13.64Z" fill="#1161AC"/>
+<rect x="1057" y="351" width="386" height="221" rx="14" fill="#FFFFFF" stroke="#B9C8D7" stroke-width="1.8"/>
+<text x="1250" y="388" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#14263D">模型接入与推理</text>
+<rect x="1074" y="407" width="352" height="61" rx="10" fill="#E8F4FF" stroke="#6EA9DA" stroke-width="1.5"/>
+<text x="1250" y="446" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#1161AC">Pi ModelRuntime · pi-ai</text>
+<path d="M1250 470 L1250 484" fill="none" stroke="#8799AC" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1250 493l5.579999999999999 -9l-11.16 6.833529139242231e-16Z" fill="#8799AC"/>
+<rect x="1074" y="495" width="352" height="58" rx="10" fill="#F2F5F9" stroke="#B9C8D7" stroke-width="1.5"/>
+<text x="1250" y="532" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#243750">DeepSeek 模型服务</text>
+<rect x="1057" y="589" width="386" height="234" rx="14" fill="#FFFFFF" stroke="#B9C8D7" stroke-width="1.8"/>
+<text x="1250" y="627" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#14263D">制度检索与工具执行</text>
+<rect x="1074" y="644" width="352" height="80" rx="10" fill="#FFF5E9" stroke="#F1AB72" stroke-width="1.5"/>
+<text x="1250" y="675" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#BE480F">只读制度检索工具</text>
+<text x="1250" y="706" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="400" fill="#243750">search_campus_policy</text>
+<path d="M1250 726 L1250 739" fill="none" stroke="#8799AC" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1250 748l5.579999999999999 -9l-11.16 6.833529139242231e-16Z" fill="#8799AC"/>
+<rect x="1074" y="750" width="352" height="54" rx="10" fill="#F2F5F9" stroke="#B9C8D7" stroke-width="1.5"/>
+<text x="1250" y="784" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#243750">Python RAG · Milvus · SQL</text>
+<text x="1002" y="426" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#1161AC">请求</text>
+<path d="M949 438 L1045 438" fill="none" stroke="#1161AC" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1055 438l-10 -6.2l0 12.4Z" fill="#1161AC"/>
+<text x="1002" y="516" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#1161AC">回复</text>
+<path d="M1055 528 L959 528" fill="none" stroke="#1161AC" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M949 528l10 6.199999999999999l-1.518562030942718e-15 -12.4Z" fill="#1161AC"/>
+<text x="1002" y="669" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#1161AC">调用</text>
+<path d="M949 681 L1045 681" fill="none" stroke="#1161AC" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1055 681l-10 -6.2l0 12.4Z" fill="#1161AC"/>
+<text x="1002" y="765" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#1161AC">证据</text>
+<path d="M1055 777 L959 777" fill="none" stroke="#1161AC" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M949 777l10 6.199999999999999l-1.518562030942718e-15 -12.4Z" fill="#1161AC"/>
+<rect x="1510" y="280" width="360" height="567" rx="18" fill="#FFFDF9" stroke="#F1AB72" stroke-width="2"/>
+<g transform="translate(1535 302) scale(1.4)" fill="none" stroke="#BE480F" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a9 4 0 1 0 18 0a9 4 0 1 0-18 0 M3 6v12a9 4 0 0 0 18 0V6 M3 12a9 4 0 0 0 18 0"/></g>
+<text x="1703" y="331" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="26" font-weight="700" fill="#BE480F">状态与知识</text>
+<rect x="1528" y="355" width="324" height="140" rx="12" fill="#E8F4FF" stroke="#6EA9DA" stroke-width="1.4"/>
+<text x="1690" y="396" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#1161AC">会话与压缩</text>
+<text x="1690" y="436" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#243750">Pi SessionManager</text>
+<text x="1690" y="468" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="19" font-weight="400" fill="#243750">恢复历史 · 压缩上下文</text>
+<rect x="1528" y="508" width="324" height="140" rx="12" fill="#FFF5E9" stroke="#F1AB72" stroke-width="1.4"/>
+<text x="1690" y="549" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#BE480F">任务与审计</text>
+<text x="1690" y="589" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#243750">SQLite 持久化</text>
+<text x="1690" y="621" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="19" font-weight="400" fill="#243750">状态 · 轨迹 · 反馈 · 审核</text>
+<rect x="1528" y="661" width="324" height="140" rx="12" fill="#FFF5E9" stroke="#F1AB72" stroke-width="1.4"/>
+<text x="1690" y="702" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#BE480F">已审核的检索记忆</text>
+<text x="1690" y="742" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#243750">同项目、同用户、同问题</text>
+<text x="1690" y="774" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="19" font-weight="400" fill="#243750">召回查询提示，重新取证</text>
+<path d="M1469 502 L1498 502" fill="none" stroke="#8799AC" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1508 502l-10 -6.2l0 12.4Z" fill="#8799AC"/>
+<path d="M1508 615 L1479 615" fill="none" stroke="#8799AC" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1469 615l10 6.199999999999999l-1.518562030942718e-15 -12.4Z" fill="#8799AC"/>
+<path d="M732 848 L732 880" fill="none" stroke="#1161AC" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M732 892l7.439999999999999 -12l-14.879999999999999 9.111372185656307e-16Z" fill="#1161AC"/>
+<text x="747" y="877" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#1161AC">候选答案与证据</text>
+<rect x="50" y="894" width="1820" height="148" rx="16" fill="#FFFAF4" stroke="#F1AB72" stroke-width="2"/>
+<circle cx="89" cy="948" r="17" fill="#BE480F"/>
+<text x="89" y="955" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="white">5</text>
+<text x="120" y="957" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="27" font-weight="700" fill="#BE480F">验收与交付</text>
+<rect x="330" y="917" width="320" height="59" rx="10" fill="#FFF5E9" stroke="#F1AB72" stroke-width="1.6"/>
+<text x="490" y="955" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#BE480F">独立复核</text>
+<path d="M657 946 L699 946" fill="none" stroke="#E77934" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M710 946l-11 -6.82l0 13.64Z" fill="#E77934"/>
+<rect x="717" y="917" width="320" height="59" rx="10" fill="#FFF5E9" stroke="#F1AB72" stroke-width="1.6"/>
+<text x="877" y="955" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#BE480F">引用校验</text>
+<path d="M1044 946 L1086 946" fill="none" stroke="#E77934" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1097 946l-11 -6.82l0 13.64Z" fill="#E77934"/>
+<rect x="1104" y="917" width="320" height="59" rx="10" fill="#FFF5E9" stroke="#F1AB72" stroke-width="1.6"/>
+<text x="1264" y="955" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#BE480F">人工审核</text>
+<path d="M1431 946 L1473 946" fill="none" stroke="#E77934" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1484 946l-11 -6.82l0 13.64Z" fill="#E77934"/>
+<rect x="1491" y="917" width="320" height="59" rx="10" fill="#FFF5E9" stroke="#F1AB72" stroke-width="1.6"/>
+<text x="1651" y="955" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#BE480F">回答与来源</text>
+<text x="676" y="1017" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="400" fill="#243750">复核失败时最多返工 3 次，证据不足时提示无法核实</text>
+<text x="1460" y="1017" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="400" fill="#243750">多用户模式下，制度回答须经同项目独立审核后交付</text>
+</svg>

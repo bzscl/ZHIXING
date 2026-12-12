@@ -103,7 +103,7 @@ export async function reflectFeedback(runModel: RunModel, limit: number) {
       const reflection: Reflection = {
         category, reason: data.reason.slice(0, 1000), evidence: data.evidence.slice(0, 1000),
         review: category === "knowledge-gap" ? "corpus" : category && !proposal ? "manual" : null,
-        ...(data.proposal && !proposal && { proposalRejected: "候选未通过类型或匹配范围校验。" }),
+        ...(Boolean(data.proposal) && !proposal && { proposalRejected: "候选未通过类型或匹配范围校验。" }),
       };
       const id = "e-" + hash([run.run_id, eventId, parent.version]).slice(0, 16);
       const candidate = proposal ? {

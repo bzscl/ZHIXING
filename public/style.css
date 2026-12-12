@@ -170,3 +170,15 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid #66876f; outli
   resize: vertical;
   font-size: 13px;
 }
+
+dialog { width: min(580px, 94vw); max-height: 84dvh; color: var(--ink); padding: 24px; border: 1px solid var(--line); border-radius: 18px; }
+dialog::backdrop { background: rgb(20 35 25 / 38%); }
+dialog h2 { font-size: 18px; margin: 8px 0 22px; overflow-wrap: anywhere; }
+dialog p, dialog h3, dialog button { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+dialog button { padding: 8px 14px; background: var(--accent); color: white; border-radius: 10px; border: 0; margin: 0 8px 8px 0; }
+dialog textarea, dialog input { width: 100%; padding: 10px; border: 1px solid var(--line); margin: 10px 0; border-radius: 8px; }
+#task-list small { display: block; color: var(--muted); margin: 14px 0 6px; }
+#task-list small + button { display: block; width: 100%; background: #eeeee5; color: var(--ink); text-align: left; }
+#close-tasks { float: right; }
+#task-error, #login-error { color: #9c3720; }
+#task-error:empty { display: none; }

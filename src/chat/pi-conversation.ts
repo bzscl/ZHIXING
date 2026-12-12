@@ -1,3 +1,4 @@
+import type { ExecutionControl } from "../execution/control.ts";
 import { createHash } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -46,7 +47,7 @@ function restoreSession(conversationId: string, history: ChatMessage[], model: s
   }
 }
 
-export async function prepareConversation(conversationId: string, history: ChatMessage[], model: string) {
+export async function prepareConversation(conversationId: string, history: ChatMessage[], model: string, control?: ExecutionControl) {
   const session = restoreSession(conversationId, history, model);
   const configuredLimit = Number(process.env.PI_HISTORY_COMPACT_TOKENS);
   const limit = Number.isSafeInteger(configuredLimit) && configuredLimit > 1 ? configuredLimit : 6000;
@@ -59,9 +60,10 @@ export async function prepareConversation(conversationId: string, history: ChatM
   if (messages.length > 2 && tokensSinceCompaction >= keepRecentTokens
       && messages.reduce((total, message) => total + estimateTokens(message), 0) > limit) {
     try {
-      await compactPiConversation(session, keepRecentTokens);
+      await compactPiConversation(session, keepRecentTokens, control);
       messages = session.buildSessionContext().messages;
     } catch {
+      control?.signal.throwIfAborted();
       console.warn("Pi 暂时无法压缩会话，使用已恢复的上下文继续问答。");
     }
   }
