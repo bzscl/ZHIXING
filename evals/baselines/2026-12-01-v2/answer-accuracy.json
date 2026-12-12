@@ -1,0 +1,39 @@
+{
+  "baseline": "2026-12-01-v2",
+  "method": "assistant_review_of_frozen_final_answers_against_reference_and_source",
+  "rubric": "同义表达可接受。针对原问题答全必需事实、时限、对象与适用条件且无实质错误记 1 分。错答、漏答、未给出结论、拒答及执行失败记 0 分。",
+  "independent_second_review": false,
+  "dataset_sha256": "766128aba5e99513aa31fd220368f2ff91fc339ba58911966a7e1eaeab321924",
+  "trace_sha256": "efb18ac479ee69890415ede37698d072127b760704810efb167eabd048775690",
+  "correct": 84,
+  "total": 100,
+  "answer_accuracy": 0.84,
+  "by_department": {
+    "academic": {
+      "correct": 22,
+      "total": 25
+    },
+    "finance": {
+      "correct": 21,
+      "total": 25
+    },
+    "graduate": {
+      "correct": 20,
+      "total": 25
+    },
+    "student": {
+      "correct": 21,
+      "total": 25
+    }
+  },
+  "labels": {
+    "correct": 84,
+    "unanswered": 5,
+    "incomplete": 5,
+    "refusal": 3,
+    "incorrect": 3
+  },
+  "verify_passed": 97,
+  "verify_passed_but_answer_incorrect": 13,
+  "verify_failed_but_answer_correct": 0
+}

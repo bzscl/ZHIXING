@@ -1,0 +1,40 @@
+{
+  "id": "campus-policy",
+  "version": "v2",
+  "rewrite": {
+    "expansions": [
+      {
+        "id": "exam-deferral-terms",
+        "department": "academic",
+        "matchAny": [
+          "推迟考试",
+          "延期考试",
+          "延后考试",
+          "考试延期",
+          "缓考"
+        ],
+        "addTerms": [
+          "缓考申请",
+          "缓考证明"
+        ]
+      }
+    ]
+  },
+  "retrieval": {
+    "topK": 4
+  },
+  "answer": {
+    "sections": [
+      "办理条件",
+      "办理步骤",
+      "所需材料",
+      "办理入口或时限"
+    ]
+  },
+  "verify": {
+    "minimumCitations": 1,
+    "criteria": [
+      "如果答案提到办理时限、所需材料或办理入口，相关说法必须有引用条款直接支持。"
+    ]
+  }
+}

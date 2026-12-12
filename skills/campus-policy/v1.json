@@ -1,0 +1,24 @@
+{
+  "id": "campus-policy",
+  "version": "v1",
+  "rewrite": {
+    "expansions": []
+  },
+  "retrieval": {
+    "topK": 4
+  },
+  "answer": {
+    "sections": [
+      "办理条件",
+      "办理步骤",
+      "所需材料",
+      "办理入口或时限"
+    ]
+  },
+  "verify": {
+    "minimumCitations": 1,
+    "criteria": [
+      "如果答案提到办理时限、所需材料或办理入口，相关说法必须有引用条款直接支持。"
+    ]
+  }
+}

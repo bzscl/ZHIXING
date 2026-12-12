@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f6f0">
+    <title>Pi Chat</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/chat.js" type="module"></script>
+  </head>
+  <body>
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-icon" aria-hidden="true">π</span><strong>Pi Chat</strong></div>
+        <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">＋</span> 新对话</button>
+        <div class="sidebar-status"><span class="indicator"></span><span id="connection">连接后端中</span></div>
+      </aside>
+      <main class="main">
+        <header class="top-bar">
+          <h1>对话</h1>
+          <span id="model" class="model">Pi Agent</span>
+        </header>
+        <section class="scroll-area" id="scroll-area" aria-label="对话内容">
+          <div class="welcome" id="welcome">
+            <span class="welcome-icon" aria-hidden="true">π</span>
+            <h2>今天聊点什么？</h2>
+            <div class="suggestions" aria-label="对话示例">
+              <button type="button">用通俗的例子解释 RAG</button>
+              <button type="button">帮我拟一份技术学习计划</button>
+            </div>
+          </div>
+          <div class="messages" id="messages" role="log" aria-live="polite" hidden></div>
+        </section>
+        <footer class="composer-area">
+          <div class="composer-wrap">
+            <p class="notice" id="notice" role="status" hidden></p>
+            <form class="composer" id="chat-form">
+              <label class="sr-only" for="prompt">消息</label>
+              <textarea id="prompt" rows="2" maxlength="4000" placeholder="输入你的消息…" required disabled></textarea>
+              <div class="composer-actions">
+                <span class="keyboard-hint">Enter 发送 · Shift + Enter 换行</span>
+                <button id="send" class="send" type="submit" disabled>发送 <span aria-hidden="true">↑</span></button>
+              </div>
+            </form>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

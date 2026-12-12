@@ -1,0 +1,57 @@
+{
+  "dataset_size": 100,
+  "replayed": 100,
+  "dataset_sha256": "766128aba5e99513aa31fd220368f2ff91fc339ba58911966a7e1eaeab321924",
+  "trace_sha256": "efb18ac479ee69890415ede37698d072127b760704810efb167eabd048775690",
+  "judge": "deepseek-flash",
+  "model": [
+    "deepseek-flash"
+  ],
+  "skill": [
+    "v2"
+  ],
+  "index_revisions": [
+    "1ab55fa21ecd4bc18c14f57cf546e9f2"
+  ],
+  "samples_by_department": {
+    "academic": 25,
+    "finance": 25,
+    "graduate": 25,
+    "student": 25
+  },
+  "execution_errors": 0,
+  "accepted_policy_answers": 97,
+  "bad_cases": 55,
+  "bad_case_categories": {
+    "retrieval_miss": 14,
+    "retrieval_noise": 41,
+    "generation": 17,
+    "intent": 3,
+    "verify_failed": 3
+  },
+  "triage_thresholds": {
+    "context_recall": 0.8,
+    "context_precision": 0.8,
+    "faithfulness": 0.8
+  },
+  "metrics": {
+    "context_recall": {
+      "mean": 0.88,
+      "scored": 100,
+      "not_scored": 0,
+      "judge_errors": 0
+    },
+    "context_precision": {
+      "mean": 0.7375,
+      "scored": 100,
+      "not_scored": 0,
+      "judge_errors": 0
+    },
+    "faithfulness": {
+      "mean": 0.8912,
+      "scored": 97,
+      "not_scored": 3,
+      "judge_errors": 0
+    }
+  }
+}
