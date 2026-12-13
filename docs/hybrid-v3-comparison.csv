@@ -1,0 +1,5 @@
+metric,unit,plain_historical,plain_n,round15_historical,round15_n,round15_paired,v3_first,v3_first_n,v3_failure_zero,v3_recovered,target
+context_recall,percent,87.17,100,88.89,99,,99.49,99,98.5,99.5,93
+context_precision,percent,74.33,100,68.74,99,,96.52,99,95.56,96.56,85
+faithfulness,percent,76.73,100,88.26,95,,95.89,99,94.93,95.93,95
+accuracy,percent,79,100,85,100,82,94,100,94,,90
